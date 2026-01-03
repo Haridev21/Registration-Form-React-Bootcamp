@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hackathon Registration</title>
+
+<style>
+:root {
+    --primary: #5a67d8;
+    --secondary: #edf2f7;
+    --dark: #2d3748;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(270deg, #5a67d8, #805ad5, #5a67d8);
+    background-size: 600% 600%;
+    animation: bgMove 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card {
+    background: white;
+    width: 92%;
+    max-width: 460px;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    animation: cardEnter 0.8s ease forwards;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    text-align: center;
+    color: var(--dark);
+    margin-bottom: 25px;
+}
+
+/* Floating label input */
+.field {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 10px 10px;
+    border: none;
+    border-bottom: 2px solid #cbd5e0;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+}
+
+.field label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #718096;
+    font-size: 13px;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+.field input:focus + label,
+.field input:valid + label,
+.field textarea:focus + label,
+.field textarea:valid + label,
+.field select:focus + label,
+.field select:valid + label {
+    top: -8px;
+    font-size: 11px;
+    color: var(--primary);
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-bottom-color: var(--primary);
+}
+
+/* Options */
+.group {
+    margin-bottom: 20px;
+}
+
+.group p {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.group label {
+    display: block;
+    font-size: 13px;
+    cursor: pointer;
+    margin: 6px 0;
+    transition: color 0.3s;
+}
+
+.group input {
+    accent-color: var(--primary);
+    margin-right: 6px;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: rgba(255,255,255,0.15);
+    top: -100%;
+    left: -10%;
+    transform: rotate(8deg);
+    transition: 0.4s;
+}
+
+button:hover::after {
+    top: 100%;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Hackathon Registration</h2>
+
+    <form>
+
+        <div class="field">
+            <input type="text" required>
+            <label>Full Name</label>
+        </div>
+
+        <div class="field">
+            <input type="email" required>
+            <label>Email Address</label>
+        </div>
+
+        <div class="field">
+            <input type="text" required>
+            <label>College Name</label>
+        </div>
+
+        <div class="field">
+            <select required>
+                <option value=""></option>
+                <option>First Year</option>
+                <option>Second Year</option>
+                <option>Third Year</option>
+                <option>Final Year</option>
+            </select>
+            <label>Year of Study</label>
+        </div>
+
+        <div class="group">
+            <p>Participation Type</p>
+            <label><input type="radio" name="type"> Individual</label>
+            <label><input type="radio" name="type"> Team</label>
+        </div>
+
+        <div class="group">
+            <p>Technologies Interested</p>
+            <label><input type="checkbox"> Web Development</label>
+            <label><input type="checkbox"> App Development</label>
+            <label><input type="checkbox"> AI / ML</label>
+            <label><input type="checkbox"> Cyber Security</label>
+        </div>
+
+        <div class="field">
+            <textarea rows="3" required></textarea>
+            <label>Why do you want to join?</label>
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+<script src="scripts.js"></script>
+
+</body>
+</html>
